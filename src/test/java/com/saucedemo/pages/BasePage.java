@@ -9,6 +9,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import com.saucedemo.config.DriverFactory;
+
 public abstract class BasePage {
 
     protected final WebDriver driver;
@@ -16,7 +18,7 @@ public abstract class BasePage {
 
     protected BasePage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(DriverFactory.WAIT_SECONDS));
     }
 
     protected WebElement find(By locator) {
