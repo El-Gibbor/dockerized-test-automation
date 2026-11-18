@@ -16,7 +16,7 @@ USER tester
 
 # Resolve dependencies in their own layer so code changes don't re-download them
 COPY --chown=tester:tester pom.xml .
-RUN mvn -B -q dependency:go-offline
+RUN mvn -B -q org.apache.maven.plugins:maven-dependency-plugin:3.11.0:go-offline
 
 COPY --chown=tester:tester src ./src
 RUN mvn -B -q test-compile
